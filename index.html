@@ -29,7 +29,7 @@ function portrait(name,parent,height=104){
  const slug=portraitSlugs[name];
  const url=slug?"https://creativeuncut.com/gallery-50/art/fefw-"+slug+"-portrait.jpg":null;
  const img=document.createElement("img");img.alt=name+" – Charakterporträt";img.loading="lazy";img.referrerPolicy="no-referrer";
- const fallback=()=>{if(!parent.querySelector(".fallback")){let f=document.createElement("div");f.className="fallback";f.textContent=name.split(/\\s+/).map(x=>x[0]).join("").slice(0,2).toUpperCase();parent.prepend(f)}img.remove()};
+ const fallback=()=>{if(!parent.querySelector(".fallback")){let f=document.createElement("div");f.className="fallback";f.textContent=name.split(/\s+/).map(x=>x[0]).join("").slice(0,2).toUpperCase();parent.prepend(f)}img.remove()};
  img.onerror=fallback;
  if(url){img.src=url}else{fallback();return}
  parent.append(img);
