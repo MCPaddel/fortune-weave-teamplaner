@@ -12,8 +12,6 @@ const limited={Bonaventure:["Theodora"],Buccar:["Dietrich","Theodora","Leda"],Es
 const extra=["Eshmel","Hong Hua","Troy","Bertrand","Talimun","Orchel","Anatolia","Centurio","Aswan","Tahonia","Klapka","Creek","Nathan","Anna","Aurora","Smyrnos","Jurah"];
 const leads={Cai:"Cai",Dietrich:"Dietrich",Theodora:"Theodora",Leda:"Leda"};
 const roster=[...universal.map(name=>({name,availability:paths,era:"Part I"})),...Object.entries(limited).map(([name,availability])=>({name,availability,era:"Part I"})),...extra.map(name=>({name,availability:paths,era:({Eshmel:"Prolog","Hong Hua":"Prolog",Troy:"Prolog",Bertrand:"Part III",Talimun:"Part III",Orchel:"Part III",Anatolia:"Part III",Centurio:"Part III",Aswan:"Part III",Tahonia:"Part III",Klapka:"Part III",Creek:"Part II",Nathan:"Part II",Anna:"Update",Aurora:"DLC",Smyrnos:"DLC",Jurah:"DLC"})[name]})),...paths.map(name=>({name,availability:paths,era:"Protagonist"}))];
-const official={"Cai":1,"Dietrich":2,"Theodora":3,"Leda":4};
-const btn={"Bertrand":1,"Catania":2,"Dadao":3,"Dante":4,"Fianna":5,"Goliath":6,"Halvin":7,"Inyoni":8,"Jasmine":9,"Jester":10,"Loretta":11,"Ludia":12,"Majide":13,"Nezha":14,"Noctula":15,"Nuzzuo":16,"Sofia":17,"Talimun":18,"Ursula":19,"Simon":20,"Orchel":21,"Diego":22,"Ninae":23,"Anatolia":24,"Saran":25,"Naja":26,"Guzran":27,"Io":28,"Catania":29,"Nydine":30,"Benditz":31,"Alexandra":32,"Nathan":33,"Kiroc":34,"Hong Hua":35,"Troia":36};
 const storeKey="fortune-weave-board-v4";let filter="all";
 function fresh(){let teams={};paths.forEach(p=>teams[p]=[{name:leads[p],support:0,fixed:true}]);return{teams,notes:{}}}
 function load(){try{let s=JSON.parse(localStorage.getItem(storeKey));return s&&s.teams?s:fresh()}catch{return fresh()}}
@@ -23,7 +21,7 @@ const portraitSlugs={
 "Cai":"cai","Dietrich":"dietrich","Leda":"leda","Theodora":"theodora","Tialla":"tialla",
 "Anatolia":"anatolia","Aurora":"aurora","Bertrand":"bertrand","Bonaventure":"bonaventure","Buccar":"buccar","Centurio":"centurio","Creek":"creek","Esmeralda":"esmeralda","Fabio":"fabio","Fortuna":"fortuna","Hong Hua":"hong-hua","Lilian":"lilian","Lysander":"lysander","Mars":"mars","Mikaela":"mikaela","Mu":"mu","Nathan":"nathan","Olympia":"olympia",
 "Orchel":"orchel","Peter":"peter","Sirocco":"sirocco","Talimun":"talimun","Tobias":"tobias","Troy":"troy","Ultand":"ultand","Alexandra":"alexandra","Anna":"anna","Benditz":"benditz","Catania":"catania","Dadao":"dadao","Dante":"dante","Diego":"diego","Fianna":"fianna","Gaitz":"gaitz","Goliath":"goliath","Guzran":"guzran","Halvin":"halvin","Inyoni":"inyoni","Io":"io","Jasmine":"jasmine","Jester":"jester","Kalla":"kalla","Kiroc":"kiroc","Loretta":"loretta","Ludia":"ludia","Majide":"majide",
-"Jurah":"jurah","Nezha":"nezha","Ninae":"ninae","Noctula":"noctula","Nuzzuo":"nuzzuo","Nydine":"nydine","Peppe":"peppe","Raksha":"raksha","Seteth":"seteth","Sha Lan":"sha-lan","Simon":"simon","Smyrnos":"smyrnos","Sofia":"sofia","Ursula":"ursula","Yang Jie":"yang-jie","Zarcone":"zarcone"
+"Jurah":"jurah","Nezha":"nezha","Ninae":"ninae","Noctula":"noctula","Nuzzuo":"nuzzuo","Nydine":"nydine","Peppe":"peppe","Raksha":"raksha","Sha Lan":"sha-lan","Simon":"simon","Smyrnos":"smyrnos","Sofia":"sofia","Ursula":"ursula","Yang Jie":"yang-jie","Zarcone":"zarcone"
 };
 function portrait(name,parent,height=104){
  const slug=portraitSlugs[name];
